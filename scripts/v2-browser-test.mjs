@@ -26,6 +26,7 @@ try {
   await watch(host);
   await watch(guest);
   await host.goto(BASE);
+  await host.locator('a[href="/puzzles"]').click();
   assert.equal(
     await host
       .getByRole("button", { name: "Create a puzzle", exact: true })
@@ -239,3 +240,4 @@ try {
 } finally {
   await browser.close();
 }
+

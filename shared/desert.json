@@ -1,0 +1,129 @@
+{
+  "id": "desert-survival",
+  "title": { "ro": "Supraviețuire în deșert", "en": "Desert survival" },
+  "intro": {
+    "ro": "15 obiecte. O decizie personală. O soluție împreună.",
+    "en": "15 objects. Your own decision. A shared solution."
+  },
+  "scenario": [
+    {
+      "ro": "Este aproximativ ora 10:00, la mijlocul lui august. Avionul vostru s-a prăbușit în deșertul Sonora, în sud-vestul SUA. Pilotul și copilotul au murit; ceilalți pasageri sunt nevătămați. Avionul a ars, lăsând în urmă doar structura metalică.",
+      "en": "It is about 10 a.m. in mid-August. Your plane has crashed in the Sonoran Desert in the southwestern USA. The pilot and copilot have died; the passengers are uninjured. The plane has burned, leaving only its metal frame."
+    },
+    {
+      "ro": "Nu a fost transmisă poziția înainte de accident. Sunteți la circa 105 km în afara traseului declarat. Cea mai apropiată așezare cunoscută este o tabără minieră, la aproximativ 113 km spre nord-nord-est.",
+      "en": "No position was transmitted before the crash. You are roughly 65 miles (105 km) off your filed route. The nearest known settlement is a mining camp about 70 miles (113 km) to the north-northeast."
+    },
+    {
+      "ro": "Terenul este plat, cu puțini cactuși. Temperatura aerului va ajunge la 43°C, iar cea de la sol la 54°C. Purtați cămăși cu mânecă scurtă, pantaloni, șosete și pantofi. Fiecare are o batistă.",
+      "en": "The terrain is flat, with occasional cacti. The air temperature will reach 110°F (43°C), and the ground 130°F (54°C). You wear short-sleeved shirts, trousers, socks and street shoes. Everyone has a handkerchief."
+    },
+    {
+      "ro": "În buzunare aveți, împreună, 2,38 USD în monede, 85 USD în bancnote, un pachet de țigări și un pix. Ați salvat cele 15 obiecte de mai jos. Ordonați-le în funcție de importanța lor pentru supraviețuirea grupului.",
+      "en": "Between you, your pockets contain $2.38 in coins, $85 in notes, a pack of cigarettes and a pen. You salvaged the 15 objects listed below. Rank them by their importance to the group's survival."
+    }
+  ],
+  "assumptions": [
+    {
+      "ro": "Supraviețuitorii sunt chiar membrii echipei voastre.",
+      "en": "The survivors are the actual people in your team."
+    },
+    {
+      "ro": "Rămâneți împreună; grupul nu se desparte.",
+      "en": "Stay together; the group does not split up."
+    },
+    {
+      "ro": "Toate obiectele sunt în stare bună.",
+      "en": "All objects are in good working condition."
+    }
+  ],
+  "items": [
+    {
+      "id": "torch",
+      "label": { "ro": "Lanternă cu 4 baterii", "en": "Torch with 4 batteries" }
+    },
+    { "id": "knife", "label": { "ro": "Briceag", "en": "Pocket knife" } },
+    {
+      "id": "map",
+      "label": {
+        "ro": "Hartă aeriană a zonei",
+        "en": "Sectional air map of the area"
+      }
+    },
+    {
+      "id": "raincoat",
+      "label": {
+        "ro": "Pelerină de ploaie din plastic",
+        "en": "Plastic raincoat"
+      }
+    },
+    {
+      "id": "compass",
+      "label": { "ro": "Busolă magnetică", "en": "Magnetic compass" }
+    },
+    {
+      "id": "firstaid",
+      "label": {
+        "ro": "Trusă cu comprese de tifon",
+        "en": "Gauze first-aid kit"
+      }
+    },
+    {
+      "id": "pistol",
+      "label": {
+        "ro": "Pistol încărcat, calibrul .45",
+        "en": "Loaded .45-calibre pistol"
+      }
+    },
+    {
+      "id": "parachute",
+      "label": {
+        "ro": "Parașută roșie și albă",
+        "en": "Red and white parachute"
+      }
+    },
+    {
+      "id": "salt",
+      "label": { "ro": "1.000 de tablete de sare", "en": "1,000 salt tablets" }
+    },
+    {
+      "id": "water",
+      "label": {
+        "ro": "0,95 litri de apă de persoană",
+        "en": "1 quart (0.95 litres) of water per person"
+      }
+    },
+    {
+      "id": "book",
+      "label": {
+        "ro": "Cartea „Animale comestibile din deșert”",
+        "en": "Book: Edible Animals of the Desert"
+      }
+    },
+    {
+      "id": "sunglasses",
+      "label": {
+        "ro": "Ochelari de soare de persoană",
+        "en": "Sunglasses for each person"
+      }
+    },
+    {
+      "id": "vodka",
+      "label": {
+        "ro": "1,9 litri de vodcă, 90% alcool",
+        "en": "2 quarts (1.9 litres) of 180-proof vodka"
+      }
+    },
+    {
+      "id": "coat",
+      "label": {
+        "ro": "Un palton de persoană",
+        "en": "An overcoat for each person"
+      }
+    },
+    {
+      "id": "mirror",
+      "label": { "ro": "Oglindă cosmetică", "en": "Cosmetic mirror" }
+    }
+  ]
+}

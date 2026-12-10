@@ -13,6 +13,7 @@ import path from "node:path";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { PhotoStore } from "./photoStore.js";
+import { installSurvival } from "./survival/server.js";
 import { fileURLToPath } from "node:url";
 import { WebSocketServer } from "ws";
 
@@ -2587,6 +2588,7 @@ function rateLimit(scope, maxRequests, windowMs) {
 }
 
 setInterval(() => { for (const [key, value] of requestBuckets) if (value.expiresAt < Date.now()) requestBuckets.delete(key); }, 60000).unref();
+installSurvival(app, { dataDir, rateLimit });
 app.use("/api/rooms/:id", rateLimit("room", 600, 60000));
 function rotateInvitation(room) {
   codeIndex.delete(room.code);
@@ -3354,3 +3356,4 @@ httpServer.listen(PORT, HOST, () => {
   console.log(`🧩 PuzzleTogether server running on http://${HOST}:${PORT} (${IS_PROD ? "production" : "development"})`);
   console.log(`   protocol v${PROTOCOL_VERSION} · ${PUZZLES.length} licensed puzzles · ${rooms.size} active rooms`);
 });
+

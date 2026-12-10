@@ -16,8 +16,10 @@
     "test:load": "node scripts/v2-run-tests.mjs scripts/load-test.mjs",
     "test:gamification": "node scripts/v2-run-tests.mjs scripts/gamification-test.mjs",
     "test:render-contract": "node scripts/render-contract-test.mjs",
-    "test:e2e": "node scripts/v2-run-tests.mjs scripts/v2-browser-test.mjs scripts/photo-browser-test.mjs scripts/gamification-browser-test.mjs",
-    "test:e2e:mobile": "node scripts/v2-run-tests.mjs scripts/v2-browser-test.mjs scripts/photo-browser-test.mjs scripts/gamification-browser-test.mjs",
+    "test:e2e": "node scripts/v2-run-tests.mjs scripts/v2-browser-test.mjs scripts/photo-browser-test.mjs scripts/gamification-browser-test.mjs scripts/survival-browser-test.mjs",
+    "test:e2e:mobile": "node scripts/v2-run-tests.mjs scripts/v2-browser-test.mjs scripts/photo-browser-test.mjs scripts/gamification-browser-test.mjs scripts/survival-browser-test.mjs",
+    "test:survival": "node scripts/v2-run-tests.mjs scripts/survival-test.mjs && node scripts/survival-restart-test.mjs",
+    "test:survival:browser": "node scripts/v2-run-tests.mjs scripts/survival-browser-test.mjs",
     "catalog:audit": "node scripts/audit-catalog.mjs",
     "catalog:pipeline": "node scripts/catalog-pipeline.mjs",
     "catalog:report": "node scripts/catalog-report.mjs",
@@ -36,6 +38,7 @@
   },
   "dependencies": {
     "express": "^5.2.1",
+    "qrcode": "^1.5.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "ws": "^8.18.0"

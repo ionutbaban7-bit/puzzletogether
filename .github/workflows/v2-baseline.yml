@@ -43,6 +43,8 @@ jobs:
         run: npm run test:photos
       - name: Authenticated multiplayer protocol
         run: npm run test:protocol
+      - name: Survival scoring, private answers, facilitator controls and restart recovery
+        run: npm run test:survival
       - name: Fair podium, team timer and 25 players plus facilitator
         run: |
           npm run test:gamification
@@ -67,3 +69,4 @@ jobs:
           name: v2-browser-evidence
           path: test-artifacts/
           if-no-files-found: ignore
+

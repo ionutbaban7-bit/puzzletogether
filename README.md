@@ -1,5 +1,7 @@
 # PuzzleTogether
 
+The home page offers **Puzzle** and **Group coaching**, in English and Romanian. The desert survival workshop includes private individual ranking, facilitator-assigned teams, shared consensus, automatic scoring and CSV results. See [the facilitator and operations guide](docs/DESERT_SURVIVAL.md).
+
 One puzzle. Together.
 
 A standalone collaborative jigsaw for family, friends and teams. Choose a picture, create a room and share one invitation link. Guests enter a display name; no accounts are required.
@@ -16,7 +18,7 @@ A standalone collaborative jigsaw for family, friends and teams. Choose a pictur
 - 48 catalog images, with 24 familiar cultural/historical anchors and category filters. Twelve new public-domain/CC0 additions have documented source checks; picture names are bilingual. [Catalog choices and sources](docs/PUBLIC_DOMAIN_ANCHORS.md).
 - RO/EN. Personal JPG/PNG/WebP photos, without accounts; private to the invited group and automatically deleted one hour after upload. Choosing another image or closing the room deletes the photo sooner.
 
-V1 coaching, CARTOGRAF, chat and letter/sentence activities are not available in V2. Their source is preserved on `archive/v1-before-focused-jigsaw`. Some unreachable legacy server helpers remain for later internal cleanup; they are not enabled product features.
+The legacy V1 coaching, CARTOGRAF, chat and letter/sentence activities remain archived. Their source is preserved on `archive/v1-before-focused-jigsaw`. The new desert workshop is an independent activity; it does not reactivate those legacy routes.
 
 ## Run
 
@@ -61,3 +63,4 @@ Set `PUBLIC_ORIGIN` to the exact public origin when deploying. Set `TRUST_PROXY=
 Inactive rooms expire after 24 hours; empty rooms expire after 30 minutes. The project license remains the repository's existing [LICENSE](LICENSE); catalog credits do not grant rights beyond each image's stated license.
 
 Product research and scoring rules: [Gamification decisions](docs/GAMIFICATION_DECISIONS.md). Implementation and evidence: [V2 execution plan](docs/V2_EXECUTION_PLAN.md). Hosting and release checks: [V2 release notes](docs/V2_RELEASE_NOTES.md).
+

@@ -34,6 +34,7 @@ try {
   guest = await guestContext.newPage();
   for (const page of [host, guest]) { page.on("pageerror", e => errors.push(e.message)); page.on("console", m => { if (m.type() === "error") errors.push(m.text()); }); }
   await host.goto(BASE);
+  await host.locator('a[href="/puzzles"]').click();
   await host.getByRole("button", { name: "Create a puzzle", exact: true }).click();
   await host.getByLabel("Upload a photo", { exact: true }).setInputFiles(fixture("#059669", 300, 450));
   await host.getByRole("radio", { name: "12 pieces", exact: true }).check();
@@ -88,3 +89,4 @@ try {
   }
   throw error;
 } finally { await browser.close(); }
+

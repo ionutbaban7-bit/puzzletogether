@@ -2,6 +2,9 @@ import { useEffect, useState } from "react";
 
 export type Route =
   | { name: "landing" }
+  | { name: "puzzles" }
+  | { name: "coaching" }
+  | { name: "survival"; code?: string }
   | { name: "create" }
   | { name: "join" }
   | { name: "room"; roomId: string };
@@ -13,6 +16,10 @@ export function navigate(path: string) {
 
 export function parseRoute(): Route {
   const path = window.location.pathname;
+  if (path === "/puzzles") return { name: "puzzles" };
+  if (path === "/coaching") return { name: "coaching" };
+  const survival = path.match(/^\/coaching\/desert(?:\/([A-Za-z2-9]{6}))?\/?$/);
+  if (survival) return { name: "survival", code: survival[1]?.toUpperCase() };
   if (path === "/create") return { name: "create" };
   if (path === "/join") return { name: "join" };
   const m = path.match(/^\/room\/([^/]+)/);
@@ -33,3 +40,4 @@ export function useRoute(): Route {
 export function joinQueryCode(): string {
   return new URLSearchParams(window.location.search).get("c") || "";
 }
+

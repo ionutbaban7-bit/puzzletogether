@@ -1,13 +1,16 @@
 import { Suspense, lazy, useEffect } from "react";
 import { useRoute } from "./lib/router";
 import { LanguageProvider } from "./lib/i18n";
-import LandingPage from "./pages/LandingPage";
+import HomePage from "./pages/HomePage";
 
 // Route-level code-split: the landing stays in the initial bundle; the
 // heavy surfaces (create, room stage, emotions zone) load on demand.
 const CreateRoom = lazy(() => import("./pages/CreateRoom"));
 const JoinRoom = lazy(() => import("./pages/JoinRoom"));
 const RoomRoute = lazy(() => import("./pages/RoomRoute"));
+const LandingPage = lazy(() => import("./pages/LandingPage"));
+const CoachingPage = lazy(() => import("./pages/CoachingPage"));
+const SurvivalPage = lazy(() => import("./survival/SurvivalPage"));
 
 
 function PageLoader() {
@@ -34,6 +37,15 @@ export default function App() {
 
   let page;
   switch (route.name) {
+    case "puzzles":
+      page = <LandingPage />;
+      break;
+    case "coaching":
+      page = <CoachingPage />;
+      break;
+    case "survival":
+      page = <SurvivalPage key={route.code || "entry"} code={route.code} />;
+      break;
     case "create":
       page = <CreateRoom />;
       break;
@@ -45,7 +57,7 @@ export default function App() {
       break;
 
     default:
-      page = <LandingPage />;
+      page = <HomePage />;
   }
 
   return (
@@ -54,3 +66,4 @@ export default function App() {
     </LanguageProvider>
   );
 }
+
