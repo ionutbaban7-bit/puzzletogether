@@ -2,8 +2,8 @@
   "id": "desert-survival",
   "title": { "ro": "Supraviețuire în deșert", "en": "Desert survival" },
   "intro": {
-    "ro": "15 obiecte. O decizie personală. O soluție împreună.",
-    "en": "15 objects. Your own decision. A shared solution."
+    "ro": "Ordonează cele 15 obiecte individual, apoi stabilește un clasament cu echipa.",
+    "en": "Rank the 15 objects on your own, then agree on a team ranking."
   },
   "scenario": [
     {

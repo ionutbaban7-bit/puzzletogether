@@ -130,8 +130,8 @@ export default function GamePage() {
     if (!you || nextBusy || !nextPuzzle) return;
     if (!activeRoom.completed && activeRoom.stage === "play" && count > 0) {
       const confirmed = window.confirm(ro
-        ? "Schimbi imaginea? Progresul puzzle-ului curent va fi înlocuit, dar grupul rămâne în cameră."
-        : "Change the picture? Current puzzle progress will be replaced, but the group stays in the activeRoom.");
+        ? "Schimbi imaginea? Progresul puzzle-ului curent se pierde. Toți jucătorii rămân în cameră."
+        : "Change the picture? This replaces the current puzzle progress. All players stay in the room.");
       if (!confirmed) return;
     }
     setNextBusy(true);
@@ -165,7 +165,7 @@ export default function GamePage() {
   async function resetPuzzle() {
     if (!you || nextBusy) return;
     const confirmed = window.confirm(ro
-      ? "Rearanjezi toate piesele? Timpul rundei rămâne în continuare."
+      ? "Rearanjezi toate piesele? Cronometrul continuă să meargă."
       : "Reset all pieces? The round timer will keep its current time.");
     if (!confirmed) return;
     setNextBusy(true);
@@ -180,8 +180,8 @@ export default function GamePage() {
   async function resetSession() {
     if (!you || nextBusy) return;
     const confirmed = window.confirm(ro
-      ? "Resetezi runda și revii în lobby? Oamenii rămân în aceeași cameră."
-      : "Reset the round and return to the lobby? People stay in the same activeRoom.");
+      ? "Resetezi runda și revii în sala de așteptare? Toți jucătorii rămân în cameră."
+      : "Reset the round and return to the lobby? All players stay in the room.");
     if (!confirmed) return;
     setNextBusy(true);
     await action(async () => {
@@ -357,7 +357,7 @@ export default function GamePage() {
             {panel === "chat" && (
               <section className="game-v2-chat">
                 <div className="game-v2-section-title">
-                  <div><h2>Chat</h2><p>{ro ? "Mesajele rămân lângă joc." : "Messages stay next to the game."}</p></div>
+                  <div><h2>Chat</h2></div>
                 </div>
                 <div className="game-v2-chat-log" aria-live="polite">
                   {s.chat.length === 0 && <p className="game-v2-empty">{ro ? "Încă nu sunt mesaje." : "No messages yet."}</p>}
@@ -380,7 +380,7 @@ export default function GamePage() {
             {panel === "gallery" && host && (
               <section>
                 <div className="game-v2-section-title">
-                  <div><h2>{ro ? "Galerie" : "Gallery"}</h2><p>{ro ? "Schimbi imaginea fără să pierzi grupul." : "Change the picture without losing the group."}</p></div>
+                  <div><h2>{ro ? "Galerie" : "Gallery"}</h2></div>
                 </div>
                 <div className="game-v2-category-row">
                   <button className={galleryCategory === "anchors" ? "is-active" : ""} onClick={() => setGalleryCategory("anchors")}>{ro ? "Repere" : "Icons"}</button>
@@ -416,7 +416,7 @@ export default function GamePage() {
             {panel === "host" && host && (
               <section>
                 <div className="game-v2-section-title">
-                  <div><h2>{ro ? "Opțiunile gazdei" : "Host options"}</h2><p>{ro ? "Control asupra rundei, nu asupra oamenilor." : "Control the round, not the people."}</p></div>
+                  <div><h2>{ro ? "Opțiunile gazdei" : "Host options"}</h2></div>
                 </div>
                 {activeRoom.stage === "play" && !activeRoom.completed && (
                   <button className="btn-secondary w-full" disabled={!connected} onClick={() => store.sendControl("lock", { locked: !activeRoom.boardLocked })}>
@@ -438,7 +438,7 @@ export default function GamePage() {
                   </button>
                 )}
                 <button className="game-v2-danger mt-3 w-full" disabled={nextBusy} onClick={resetSession}>
-                  {ro ? "Resetează runda și revino în lobby" : "Reset round and return to lobby"}
+                  {ro ? "Resetează runda și revino la pregătire" : "Reset round and return to lobby"}
                 </button>
               </section>
             )}
@@ -470,7 +470,6 @@ export default function GamePage() {
 
             {activeRoom.stage === "lobby" && (
               <section className="game-v2-lobby">
-                <span className="game-v2-panel-eyebrow">{ro ? "CAMERA ESTE GATA" : "ROOM READY"}</span>
                 <h1>{puzzleName}</h1>
                 <p>{activeRoom.total} {ro ? "piese" : "pieces"} · {players.filter((player) => player.role !== "spectator").length} {ro ? "jucători conectați" : "players connected"}</p>
                 {me?.role === "spectator" && <p className="text-sm">{ro ? "Facilitezi sesiunea fără să muți piese." : "You facilitate the session without moving pieces."}</p>}
@@ -491,8 +490,7 @@ export default function GamePage() {
 
             {activeRoom.completed && (
               <section role="status" className="game-v2-result">
-                <span className="game-v2-panel-eyebrow">{ro ? "PUZZLE FINALIZAT" : "PUZZLE COMPLETE"}</span>
-                <h1 ref={completionHeading} tabIndex={-1}>{ro ? "L-am construit împreună!" : "We built it together!"} 🎉</h1>
+                <h1 ref={completionHeading} tabIndex={-1}>{ro ? "Puzzle rezolvat" : "Puzzle completed"}</h1>
                 <img src={puzzle.image} alt={puzzleName} className="game-v2-result-image" />
                 {activeRoom.completionPlayers.length > 6 ? (
                   <details className="mt-3"><summary className="cursor-pointer py-2">{activeRoom.completionPlayers.length} {ro ? "jucători · Arată echipa" : "players · Show team"}</summary><p className="break-words">{activeRoom.completionPlayers.join(" · ")}</p></details>
@@ -529,3 +527,4 @@ export default function GamePage() {
     </main>
   );
 }
+

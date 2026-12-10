@@ -187,8 +187,8 @@ try {
       id,
     );
   }
-  await host.getByRole("heading", { name: /We built it together/ }).waitFor();
-  await guest.getByRole("heading", { name: /We built it together/ }).waitFor();
+  await host.getByRole("heading", { name: /Puzzle completed/ }).waitFor();
+  await guest.getByRole("heading", { name: /Puzzle completed/ }).waitFor();
   assert.equal(await host.getByText(/podium|leaderboard/i).count(), 0);
   await host.getByRole("button", { name: "Play again" }).click();
   await guest.waitForFunction(

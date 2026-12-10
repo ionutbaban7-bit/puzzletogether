@@ -17,19 +17,9 @@ export default function HomePage() {
         </div>
       </header>
       <main className="pt-home-wrap activity-main">
-        <p className="pt-home-kicker">
-          {ro ? "UN LOC PENTRU A FI ÎMPREUNĂ" : "A PLACE TO COME TOGETHER"}
-        </p>
         <h1 className="pt-home-title">
-          {ro ? "Mai bine" : "Better"}
-          <br />
-          <span>{ro ? "împreună." : "together."}</span>
+          {ro ? "Activități" : "Activities"}
         </h1>
-        <p className="activity-lead">
-          {ro
-            ? "Un puzzle de construit. O perspectivă de descoperit."
-            : "A puzzle to build. A perspective to discover."}
-        </p>
         <div className="activity-categories">
           <a
             className="activity-category"
@@ -50,9 +40,6 @@ export default function HomePage() {
               <img src="/images/full/great-wave.webp" alt="" />
             </div>
             <div className="activity-category-copy">
-              <span className="pt-home-kicker">
-                01 / {ro ? "JOACĂ" : "PLAY"}
-              </span>
               <div>
                 <h2>Puzzle</h2>
                 <span className="activity-arrow" aria-hidden>
@@ -61,8 +48,8 @@ export default function HomePage() {
               </div>
               <p>
                 {ro
-                  ? "Piesă cu piesă, în același ritm."
-                  : "Piece by piece, in the same rhythm."}
+                  ? "Alege o imagine și rezolvă puzzle-ul cu ceilalți."
+                  : "Choose a picture and solve the puzzle with others."}
               </p>
             </div>
           </a>
@@ -82,12 +69,9 @@ export default function HomePage() {
             }}
           >
             <div className="activity-cover">
-              <img src="/images/desert-survival.svg" alt="" />
+              <img src="/illustrations/desert-survival.svg" alt="" />
             </div>
             <div className="activity-category-copy">
-              <span className="pt-home-kicker">
-                02 / {ro ? "DESCOPERĂ" : "EXPLORE"}
-              </span>
               <div>
                 <h2>{ro ? "Coaching de grup" : "Group coaching"}</h2>
                 <span className="activity-arrow" aria-hidden>
@@ -96,21 +80,13 @@ export default function HomePage() {
               </div>
               <p>
                 {ro
-                  ? "Decizii, perspective și conversații care contează."
-                  : "Decisions, perspectives and conversations that matter."}
+                  ? "Exerciții de colaborare și decizie în echipă."
+                  : "Exercises in teamwork and group decision-making."}
               </p>
             </div>
           </a>
         </div>
       </main>
-      <footer className="activity-footer pt-home-wrap">
-        <span>
-          {ro
-            ? "Fără cont. De pe orice dispozitiv."
-            : "No account. Any device."}
-        </span>
-        <span>RO / EN</span>
-      </footer>
     </div>
   );
 }

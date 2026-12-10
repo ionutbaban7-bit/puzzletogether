@@ -167,8 +167,8 @@ export default function JoinRoom() {
           <p className="mt-2 text-sm leading-relaxed text-ink-600">
             <T
               value={{
-                ro: "Introdu linkul sau codul. Fără cont.",
-                en: "Enter the link or code. No account.",
+                ro: "Introdu invitația și numele tău.",
+                en: "Enter your invitation and name.",
               }}
             />
           </p>
@@ -181,7 +181,7 @@ export default function JoinRoom() {
           <input
             id="roomref"
             className="input mt-2 font-mono tracking-wide"
-            placeholder="K7F2MX — or paste a link"
+            placeholder={lang === "ro" ? "Cod sau link de invitație" : "Invitation code or link"}
             value={ref}
             autoFocus
             onChange={(event) => setRef(event.target.value)}
@@ -235,7 +235,7 @@ export default function JoinRoom() {
           <input
             id="joinname"
             className="input mt-2"
-            placeholder="e.g. Maria"
+            placeholder={lang === "ro" ? "De exemplu, Maria" : "For example, Maria"}
             maxLength={24}
             value={name}
             onChange={(event) => setName(event.target.value)}
@@ -257,11 +257,6 @@ export default function JoinRoom() {
               <T value={{ ro: "Intră în joc", en: "Join game" }} />
             )}
           </button>
-          <div className="mt-4 text-center text-xs text-ink-500">
-            <T
-              value={{ ro: "Fără cont · max. 20", en: "No account · max. 20" }}
-            />
-          </div>
         </div>
         <div className="mt-6 text-center">
           <button
@@ -275,3 +270,4 @@ export default function JoinRoom() {
     </div>
   );
 }
+

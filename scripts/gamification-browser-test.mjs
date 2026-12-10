@@ -74,7 +74,7 @@ try {
   for (let id = 0; id < 6; id++) await placeWithKeyboard(guest, id);
   assert.equal(await guest.getByRole("heading", { name: "Podium", exact: true }).count(), 0);
   for (let id = 6; id < 12; id++) await place(peers[0], peers[0].pieces.get(id));
-  await Promise.all([host, guest].map(page => page.getByRole("heading", { name: /We built it together/ }).waitFor()));
+  await Promise.all([host, guest].map(page => page.getByRole("heading", { name: /Puzzle completed/ }).waitFor()));
   const group = host.getByText("25 players · Show team", { exact: true });
   await group.click();
   assert.ok(await group.locator('..').locator('p').isVisible(), "The full group remains accessible without pushing the podium down on a phone");
@@ -124,3 +124,4 @@ try {
   }
   throw error;
 } finally { await Promise.all(peers.map(close)); await browser.close(); }
+
