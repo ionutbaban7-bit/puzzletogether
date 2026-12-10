@@ -26,7 +26,7 @@ async function finish(page) {
     await page.getByRole("button", { name: "Place piece", exact: true }).click();
     await page.waitForFunction(id => window.__ptStore.getState().pieces[id].locked, id);
   }
-  await host.getByRole("heading", { name: /We built it together/ }).waitFor();
+  await host.getByRole("heading", { name: /Puzzle completed/ }).waitFor();
 }
 try {
   host = await browser.newPage({ viewport: { width: 1280, height: 800 }, locale: "en-US" });

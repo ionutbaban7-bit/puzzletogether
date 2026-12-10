@@ -150,9 +150,6 @@ function Entry({
       <a className="sv-back" href="/coaching">
         ← {ro ? "Coaching de grup" : "Group coaching"}
       </a>
-      <p className="sv-kicker">
-        {ro ? "DECIZIE ȘI COLABORARE" : "DECISIONS & COLLABORATION"}
-      </p>
       <h1 className="sv-display mt-3">{pick(activity.title, lang)}</h1>
       <p className="sv-sub mt-4">{pick(activity.intro, lang)}</p>
       {error && (
@@ -224,11 +221,11 @@ function Entry({
         </section>
         {!preset && (
           <section className="sv-panel">
-            <h2>{ro ? "Facilitează" : "Facilitate"}</h2>
+            <h2>{ro ? "Facilitator" : "Facilitator"}</h2>
             <p className="sv-sub">
               {ro
-                ? "Creează sesiunea. Tu alegi ritmul și echipele."
-                : "Create a session. You set the pace and the teams."}
+                ? "Creează sesiunea, repartizează echipele și pornește fiecare etapă."
+                : "Create a session, assign teams and start each stage."}
             </p>
             <form
               onSubmit={(event) => {
@@ -344,7 +341,7 @@ function Entry({
         <p className="sv-small mt-4">
           {ro
             ? "60–90 min, cu discuția finală. Filmul se prezintă separat, de către facilitator."
-            : "60–90 minutes including debrief. The facilitator presents the video separately."}
+            : "60–90 minutes including the final discussion. The facilitator presents the video separately."}
         </p>
       </div>
     </Shell>
@@ -1259,8 +1256,8 @@ function ParticipantView({
           <h2 className="sv-heading mt-6">{teamName(team, ro)}</h2>
           <p className="sv-sub mt-3">
             {ro
-              ? "Comparați argumentele. Construiți un singur clasament acceptat de toți."
-              : "Compare your reasoning. Build one ranking that everyone can support."}
+              ? "Discutați argumentele și stabiliți un clasament cu care toți sunt de acord."
+              : "Discuss your reasoning and agree on one ranking as a team."}
           </p>
           <p className="sv-small mt-3">
             {ro ? "Reprezentant:" : "Representative:"}{" "}
@@ -1330,16 +1327,16 @@ const outcomeText = (result: Result, ro: boolean) => {
   switch (result.outcome) {
     case "synergy":
       return ro
-        ? "Sinergie: echipa a depășit cel mai bun rezultat individual."
-        : "Synergy: the team outperformed its best individual result.";
+        ? "Echipa a obținut un rezultat mai bun decât cel mai bun rezultat individual."
+        : "The team scored better than its best individual member.";
     case "matched-best":
       return ro
         ? "Echipa a egalat cel mai bun rezultat individual."
         : "The team matched its best individual result.";
     case "improved":
       return ro
-        ? "Echipa a depășit media individuală. Unele soluții individuale au fost mai apropiate de referință."
-        : "The team improved on the individual average. Some individual solutions were closer to the reference.";
+        ? "Rezultatul echipei este mai bun decât media individuală. Unii membri au avut rezultate mai bune decât echipa."
+        : "The team scored better than the individual average. Some members scored better than the team.";
     case "unchanged":
       return ro
         ? "Scorul echipei este egal cu media individuală."
@@ -1386,16 +1383,16 @@ function TeamFeedback({ result }: { result: Result }) {
           ? "Ce argument a schimbat o decizie importantă?"
           : "Which argument changed an important decision?",
         ro
-          ? "Cum ați făcut loc contribuțiilor diferite?"
-          : "How did you make room for different contributions?",
+          ? "Cum ați folosit ideile fiecărui membru?"
+          : "How did you use each member’s ideas?",
       ]
     : [
         ro
-          ? "Ce argument bun s-a pierdut în discuție?"
-          : "Which useful argument got lost in the discussion?",
+          ? "Ce argumente ați respins și de ce?"
+          : "Which arguments did you reject, and why?",
         ro
-          ? "Cum ați verificat acordul, dincolo de tăcere sau vot?"
-          : "How did you check agreement beyond silence or voting?",
+          ? "A fost toată lumea de acord? Cum ați verificat?"
+          : "Did everyone agree? How did you check?",
       ];
   return (
     <>
@@ -1483,9 +1480,6 @@ function Results({ session }: { session: SurvivalSession }) {
   const Heading = session.me.host ? "h2" : "h1";
   return (
     <section>
-      <p className="sv-kicker">
-        {ro ? "CE AM CONSTRUIT ÎMPREUNĂ" : "WHAT WE BUILT TOGETHER"}
-      </p>
       <Heading className="sv-heading mt-2">
         {ro ? "Rezultatele sesiunii" : "Session results"}
       </Heading>
@@ -1593,15 +1587,15 @@ function Results({ session }: { session: SurvivalSession }) {
           </p>
           <p>
             {ro
-              ? "Clasamentul de referință urmează materialul furnizat pentru această sesiune, atribuit lui Alonzo W. Pond. Aplicație independentă de facilitare, fără afiliere cu Human Synergistics."
-              : "The reference ranking follows the material supplied for this session, attributed to Alonzo W. Pond. An independent facilitation app, not affiliated with Human Synergistics."}
+              ? "Clasament de referință atribuit lui Alonzo W. Pond. Aplicația nu este afiliată cu Human Synergistics."
+              : "Reference ranking attributed to Alonzo W. Pond. This app is not affiliated with Human Synergistics."}
           </p>
         </div>
       </details>
       <p className="sv-note mt-6">
         {ro
-          ? "De dus la birou: ce comportament din această discuție vreți să păstrați la următoarea decizie reală?"
-          : "Back at work: which behaviour from this discussion will you bring to your next real decision?"}
+          ? "Ce ați aplica din acest exercițiu la următoarea decizie în echipă?"
+          : "What would you apply from this exercise to your next team decision?"}
       </p>
     </section>
   );
@@ -1890,13 +1884,13 @@ function Room({ code }: { code: string }) {
               </p>
               <p>
                 {ro
-                  ? "4. Deschide consensul (25 min). Cere argumente și acord real. Deschide rezultatele doar după ce toate echipele au trimis; poți prezenta separat explicația video."
-                  : "4. Open consensus (25 min). Ask for reasoning and real agreement. Reveal results after all teams submit; you can present the explanation video separately."}
+                  ? "4. Deschide consensul (25 min). Fiecare echipă discută și trimite un clasament comun. Deschide rezultatele doar după ce toate echipele au trimis; poți prezenta separat explicația video."
+                  : "4. Open consensus (25 min). Each team discusses and submits one ranking. Reveal results after all teams submit; you can present the explanation video separately."}
               </p>
               <p>
                 {ro
-                  ? "5. Compară media, cel mai bun rezultat și echipa. Discută procesul (20–30 min), apoi un comportament concret de aplicat la birou."
-                  : "5. Compare the average, best individual and team result. Debrief the process (20–30 min), then choose one concrete behaviour to apply at work."}
+                  ? "5. Compară scorul echipei cu media și cel mai bun scor individual. Discutați cum ați luat deciziile (20–30 min) și ce ați face la fel sau diferit în activitatea voastră."
+                  : "5. Compare the team score with the average and best individual score. Discuss how you made decisions (20–30 min) and what you would keep or change in your work."}
               </p>
             </div>
           </details>
